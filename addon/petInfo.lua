@@ -1,7 +1,7 @@
 local addonName = ...
 local addon = _G.LibStub("AceAddon-3.0"):GetAddon(addonName)
 ---@class FOM_PetInfo
-local lib = addon:NewModule("FOM_PetInfo", "AceEvent-3.0")
+local lib = addon:NewModule("FOM_PetInfo", "AceEvent-3.0", "AceConsole-3.0")
 ---@type BMUtils
 local utils = _G.LibStub('BMUtils')
 ---@type FOM_Food
@@ -50,11 +50,11 @@ function lib:UNIT_PET(event, unit)
         feedButton:updateFood()
         feedButton.button:Show()
         --@debug@
-        print(('%s level %d summoned'):format(self.petName, self.petLevel))
+        self:Print(('%s level %d summoned'):format(self.petName, self.petLevel))
         --@end-debug@
     else
         --@debug@
-        print('Pet dismissed')
+        self:Print('Pet dismissed')
         --@end-debug@
         feedButton.button:Hide()
     end
@@ -99,18 +99,18 @@ function lib:CHAT_MSG_PET_INFO(event, message)
     if match_dismissed then
         self:updatePetInfo()
         --@debug@
-        print('Pet dismissed', match_dismissed)
+        self:Print('Pet dismissed', match_dismissed)
         --@end-debug@
     elseif match_feed then
         local itemName, itemLink, _, itemLevel = _G.GetItemInfo(match_feed)
         local itemId = utils.itemIdFromLink(itemLink)
         self.foodLog.save(self.petFamily, itemId, itemName, 'good')
         --@debug@
-        print(('%s eats %s delta %d'):format(self.petFamily, itemLink, self.petLevel - itemLevel))
+        self:Print(('%s eats %s delta %d'):format(self.petFamily, itemLink, self.petLevel - itemLevel))
         --@end-debug@
     else
         --@debug@
-        print('Pet info', message)
+        self:Print('Pet info', message)
         --@end-debug@
     end
 end
@@ -132,9 +132,9 @@ function lib:UI_ERROR_MESSAGE(event, errorType, message)
             feedButton:updateFood()
 
             --@debug@
-            print(('%s does not like %s'):format(self.petFamily, _G['FOMFeedItemLink']))
+            self:Print(('%s does not like %s'):format(self.petFamily, _G['FOMFeedItemLink']))
         else
-            print('Bad food, button not pressed')
+            self:Print('Bad food, button not pressed')
             --@end-debug@
         end
 
