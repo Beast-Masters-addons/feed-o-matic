@@ -9,6 +9,9 @@ local food
 ---@type feedButtonHelper
 local feedButton
 
+lib.needPetUpdate = false
+local InCombatLockdown = _G.InCombatLockdown
+
 function lib:OnEnable()
     if not addon.is_hunter then
         return
@@ -33,6 +36,13 @@ end
 
 function lib:PLAYER_REGEN_ENABLED()
     self:RegisterEvent("BAG_UPDATE_DELAYED")
+    if self.needPetUpdate then
+        --@debug@
+        self:Print('Pet update after combat')
+        --@end-debug@
+        self:UNIT_PET(nil, "player")
+        self.needPetUpdate = false
+    end
 end
 
 function lib:BAG_UPDATE_DELAYED()
@@ -43,6 +53,13 @@ end
 
 function lib:UNIT_PET(event, unit)
     if unit ~= "player" then
+        return
+    end
+    if InCombatLockdown() then
+        --@debug@
+        self:Print('Pet update in combat')
+        --@end-debug@
+        self.needPetUpdate = true
         return
     end
     self:updatePetInfo()

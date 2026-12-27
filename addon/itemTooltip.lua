@@ -64,7 +64,7 @@ local function tooltipText(self, itemId)
     label:Show();
 
     -- if edible by current pet, add line for quality
-    if (itemId and UnitExists("pet")) then
+    if (itemId and UnitExists("pet") and petInfo) then
         for _, petDiet in pairs(petInfo.petDiet) do
             if petDiet == foodDietLocal then
                 return FOM_TooltipAddFoodQuality(self, itemId);
