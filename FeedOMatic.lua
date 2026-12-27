@@ -40,6 +40,7 @@ local L = _G.LibStub("AceLocale-3.0"):GetLocale("GFW_FeedOMatic")
 FOM_LastPetName = nil;
 local foodBag, foodSlot, foodIcon;
 local FOM_Foods = FOM_Food.getFoodList()
+local InCombatLockdown = _G.InCombatLockdown
 
 if basic.empty(FOM_Foods) then
 	error('Food list empty')
@@ -240,6 +241,9 @@ function FOM_Initialize(self)
 
 	-- Catch when feeding happened so we can notify/emote
 	self:RegisterEvent("CHAT_MSG_PET_INFO");
+	if InCombatLockdown() then
+		return
+	end
 
 	local defaultPosition = feedButton.getDefaultPosition()
 	local feedButtonParentFrame, feedButtonX, feedButtonY
